@@ -1,0 +1,94 @@
+# Client Operations Platform — Codex instructions
+
+## Purpose
+
+This file describes how to work in this repository over the life of the project. Implement features incrementally with the developer. Read `SPEC.md` for current product behavior and release scope; do not copy release requirements into this file. When the spec and code disagree, surface the conflict and resolve it with the developer before changing business behavior.
+
+## Technology and repository
+
+- Frontend: Angular 22, TypeScript, Tailwind CSS.
+- Backend: Node.js 24, Express, TypeScript.
+- Database: PostgreSQL with versioned migrations.
+- Follow the existing repository layout, package manager, formatter, linter, test tools, and database access conventions. If the project is still being set up, propose a small coherent structure and explain choices before adding large dependencies.
+- Do not introduce a new framework, ORM, state manager, or service merely because it might be useful later.
+
+## Collaboration style
+
+- Work on the specific feature or slice requested. Do not build future phases or refactor unrelated areas without a concrete need.
+- Before coding, inspect relevant files, identify the smallest complete change, and briefly explain the intended approach when the change is substantial.
+- Ask when a product decision affects behavior and is not settled by the current spec. Otherwise choose a sensible implementation detail and document it.
+- Keep changes reviewable. Describe what changed, why, how it was verified, and any meaningful limitations. Do not claim a test or build passed unless it ran.
+- Help the developer understand non-obvious choices, particularly authentication, authorization, database constraints, and state management. Prefer clear code and short explanations over opaque abstractions.
+- Preserve existing work and user changes. Do not silently replace files, rewrite history, or make broad cleanup edits.
+- Before changing code, understand existing patterns and identify affected dependencies and components. Preserve existing behavior unless the requested change or an approved product decision requires otherwise.
+- Ask before making significant architectural changes. Explain meaningful tradeoffs; prefer maintainability and simplicity over cleverness or premature abstraction.
+
+## Developer preferences
+
+- Primary development environment: VS Code.
+- Favor clean, production-quality code that is easy for reviewers and potential employers to understand.
+- Keep explanations concise but educational. Explain important architectural decisions and help the developer maintain an understanding of the codebase.
+
+## Implementation conventions
+
+- Use TypeScript types at API and component boundaries. Validate untrusted input on the server; frontend validation should improve usability but cannot replace it.
+- Keep transport handling, business rules, and persistence concerns distinct. Favor a consistent feature-based organization; add abstraction only when it clarifies real behavior.
+- In Angular, favor standalone components and current Angular patterns. Keep UI state close to its feature, put HTTP calls in services, and handle loading, empty, success, and error states.
+- Use Tailwind consistently with accessible markup, visible focus states, keyboard support, and layouts that work on mobile and desktop.
+- Use migrations for schema changes. Apply foreign keys, uniqueness, checks, indexes, and transactions where they protect actual invariants. Store timestamps consistently and handle time zones deliberately.
+- Keep API responses and errors predictable. Never expose password hashes, secrets, or unnecessary personal information.
+- Enforce authentication, role permissions, and record ownership in the API. Do not trust identifiers or roles supplied by the browser. Consider concurrency when two requests can change the same data.
+- Keep configuration in environment variables with a documented example. Never commit credentials, private keys, or production data. Use safe demo accounts and seed data when requested.
+
+## Security guidelines
+
+- Store secrets in server environment variables. Never commit `.env` files or credentials; use a sanitized example file with placeholders for required configuration.
+- Treat Angular bundles and browser configuration as public: never put database credentials, signing keys, or other secrets in frontend code or build-time configuration.
+- Validate user-controlled input at Express API boundaries and use parameterized PostgreSQL queries through the existing database access conventions.
+- Escape untrusted output for its context. Preserve Angular's default template escaping and sanitization; avoid direct HTML insertion or sanitizer bypasses for untrusted content to prevent XSS.
+- Configure secure HTTP headers where applicable. Apply cookie, CORS, and CSRF protections appropriate to the chosen authentication mechanism and deployment origins.
+- Avoid exposing credentials, tokens, sensitive request bodies, or unnecessary personal information in logs, errors, documentation, or tool calls.
+
+## Git and version control
+
+- Do not commit or push changes unless explicitly requested.
+- Use Conventional Commits when suggesting commit messages, such as `feat: add coordinator request queue`, `fix: reject overlapping technician visits`, or `docs: update API reference`.
+- Modify only files needed for the requested change and its affected documentation and verification.
+
+## MCP tool usage
+
+- Use configured MCP tools when they materially improve implementation accuracy, debugging, testing, or documentation; avoid unnecessary calls for trivial tasks.
+- Never expose secrets or sensitive application data through MCP tools. If a server is unavailable, use available alternatives and report relevant limitations.
+
+### Context7 — library documentation
+
+- Consult Context7 before writing code that uses library, framework, SDK, API, CLI, or cloud service APIs, or answering questions about those APIs. Pure conceptual work, reviews, and edits that need no new API knowledge do not require a lookup.
+- Match documentation to installed versions in package manifests and lockfiles. Verify applicable Angular, Tailwind CSS, Node.js, Express, PostgreSQL client, and other dependency APIs rather than assuming examples target this stack's versions.
+- Prefer official documentation and existing project conventions. Do not add dependencies or architectural patterns solely because documentation demonstrates them.
+
+### Playwright — browser verification
+
+- Determine whether browser verification would materially improve confidence in the task. Use Playwright MCP for affected Angular pages, navigation, forms, and interactions when appropriate.
+- Check relevant browser console errors and failed network requests. For layout changes, check representative desktop, tablet, and mobile viewports when warranted.
+- Use local or safe test data; do not modify production data or perform destructive actions during browser testing.
+- Report failed or unavailable checks and do not claim browser verification ran unless it actually did.
+
+## Documentation maintenance
+
+- Treat documentation as part of every change. Before finishing a slice, review the impact on `SPEC.md`, `docs/api.md`, `docs/architecture.md`, `AGENTS.md`, and `README.md`; update each affected file in the same change without waiting for a separate documentation request. Do not make unrelated edits to unaffected documents or rewrite documentation for trivial changes with no documentation impact.
+- Maintain `SPEC.md` as the source of truth for approved product behavior, business rules, release scope, and acceptance criteria. Reflect approved decisions as they are made; resolve conflicts with the developer before changing business behavior.
+- Maintain `docs/api.md` as the detailed API reference as endpoints are implemented or changed. Document methods and paths, authentication and role/ownership permissions, request and response schemas, validation, errors, pagination, and relevant examples. Clearly distinguish planned contracts from implemented behavior.
+- For each implemented endpoint, include its purpose, method, path, required parameters, headers and body, expected responses and status codes, and relevant versioning or breaking changes. If no API is implemented yet, say so explicitly and keep intended routes labeled as planned.
+- Create and maintain `docs/architecture.md` as implementation establishes the technical architecture. Cover repository structure, Angular components/services and state, Express routes/controllers/middleware, business rules, PostgreSQL persistence and migrations, data flow, authentication and authorization, external integrations, and significant decisions with their rationale as applicable. Document actual responsibilities without inventing hypothetical components.
+- Maintain `AGENTS.md` as durable contributor guidance. Update it when repository structure, tooling, implementation conventions, verification procedures, or collaboration rules change; keep product requirements in `SPEC.md` and detailed endpoint contracts in `docs/api.md`.
+- Maintain `README.md` as the project entry point: current implementation status, documentation links, architecture, prerequisites, setup, environment variables, database migrations and seeding, development commands, verification, and deployment instructions as they become real. Do not invent commands or claim planned features are implemented.
+- Keep the README concise and useful to developers, reviewers, and potential employers. Update major features, stack or significant dependency changes, and live demo URLs when available; link to detailed references rather than duplicating them.
+- Preserve documentation structure and avoid duplication. Document implemented functionality in technical references; keep approved future behavior in the specification or explicitly labeled plans. Never include secrets or sensitive configuration values.
+- Keep terminology, links, examples, and commands consistent across these files and the implementation. Remove or revise obsolete instructions when behavior changes. Verify affected documentation against the code and available checks, and report documentation updates or unresolved gaps in the delivery summary.
+
+## Verification and delivery
+
+- For each slice, verify affected behavior with the smallest meaningful checks. Add or update tests for business rules, access control, concurrency, and regressions when the change touches them; avoid tests that only mirror implementation details.
+- Run relevant formatting, linting, type checking, tests, or builds using the repository's package scripts when available. Check for regressions where practical, and state which checks could not run and why. Do not claim a check passed unless it ran.
+- Complete the documentation maintenance review above for every slice, alongside the relevant implementation checks.
+- Finish each slice in a runnable, reviewable state. Summarize files changed, observed results, remaining issues or risks, and the next logical slice without implementing it ahead of the developer's request. Identify updated documentation files or state that no documentation changes were necessary.

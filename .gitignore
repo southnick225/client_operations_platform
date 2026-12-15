@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# macOS system files
+.DS_Store
+
+# Playwright MCP generated browser artifacts
+.playwright-mcp/
+
+#Typescript output file for dev
+.server/dist
