@@ -1,0 +1,13 @@
+{
+  "name": "client-operations-platform-monorepo",
+  "private": true,
+  "scripts": {
+    "lint": "npm --prefix client/client-operations-platform run lint && npm --prefix server run lint",
+    "format": "prettier --write \"client/client-operations-platform/src/**/*.{ts,html}\" \"server/src/**/*.ts\"",
+    "format:check": "prettier --check \"client/client-operations-platform/src/**/*.{ts,html}\" \"server/src/**/*.ts\"",
+    "ci:check": "npm run format:check && npm run lint"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

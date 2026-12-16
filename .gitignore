@@ -14,4 +14,4 @@ node_modules/
 .playwright-mcp/
 
 #Typescript output file for dev
-.server/dist
+server/dist/

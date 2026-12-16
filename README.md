@@ -1,25 +1,49 @@
 # Client Operations Platform
 
-A planned application for an in-home tech support business to manage service requests from intake through scheduled visits, technician reports, and coordinator review.
+An application in development for an in-home tech support business to manage service requests, scheduled visits, technician reports, and coordinator review.
 
 ## Current status
 
-The repository currently contains the first-release specification and contributor guidance. Application code, dependency manifests, database migrations, and runnable development commands have not been added yet. `docs/api.md` exists as an empty placeholder for the API reference.
+The repository contains an Angular 22 starter and a minimal Express server that returns a connection response. Authentication, business workflows, PostgreSQL persistence, and Tailwind setup remain planned in [SPEC.md](SPEC.md).
 
 ## Documentation
 
-- [Product specification](SPEC.md): intended behavior, permissions, business rules, release scope, and acceptance checks.
-- [API reference](docs/api.md): detailed endpoint contracts to be documented as implementation progresses; the initial route outline is in [the specification](SPEC.md#5-api-contract-initial-shape).
-- [Contributor instructions](AGENTS.md): implementation conventions, collaboration, verification, and documentation maintenance.
+- [Product specification](SPEC.md): approved behavior and release scope.
+- [API reference](docs/api.md): endpoint documentation as implementation progresses.
+- [Architecture](docs/architecture.md): current structure and tooling.
+- [Contributor instructions](AGENTS.md): development and verification conventions.
 
-## Planned architecture
+## Setup
 
-- Frontend: Angular 22, TypeScript, and Tailwind CSS.
-- Backend: Node.js 24, Express, and TypeScript.
-- Database: PostgreSQL with versioned migrations.
+Use Node.js 24 (see `.nvmrc`) and npm 11. Install dependencies independently from the project root:
 
-The specification proposes `client/` and `server/` directories in a single repository. This structure has not been created yet.
+```sh
+npm ci
+npm --prefix client/client-operations-platform ci
+npm --prefix server ci
+```
 
-## Development setup
+For development, run these commands in separate terminals:
 
-Setup instructions, exact prerequisites, environment variables, migration and demo-seeding commands, development commands, verification steps, and deployment instructions will be added alongside the corresponding implementation. There is currently no application to install, run, or test.
+```sh
+npm --prefix client/client-operations-platform start
+npm --prefix server run dev
+```
+
+The server defaults to port 3000; set `PORT` in its environment to override it. No database or secrets are required for the current starter. Database migrations, seeding, and deployment are not implemented.
+
+## Verification
+
+From the project root:
+
+```sh
+npm run format       # Format client TypeScript/HTML and server TypeScript
+npm run ci:check     # Check formatting, then lint both subprojects
+npm --prefix server run typecheck
+npm --prefix server run build
+npm --prefix client/client-operations-platform run build
+```
+
+CI should install all three packages with the setup commands before running `npm run ci:check`. No hosted CI workflow is configured. The server build emits `server/dist/server.js`; run it with `npm --prefix server start`.
+
+The root `.prettierrc` is shared by both subprojects. Root VS Code settings enable Prettier formatting on save when the Prettier extension is installed. ESLint checks code and Angular templates separately from Prettier.

@@ -92,3 +92,10 @@ This file describes how to work in this repository over the life of the project.
 - Run relevant formatting, linting, type checking, tests, or builds using the repository's package scripts when available. Check for regressions where practical, and state which checks could not run and why. Do not claim a check passed unless it ran.
 - Complete the documentation maintenance review above for every slice, alongside the relevant implementation checks.
 - Finish each slice in a runnable, reviewable state. Summarize files changed, observed results, remaining issues or risks, and the next logical slice without implementing it ahead of the developer's request. Identify updated documentation files or state that no documentation changes were necessary.
+
+## Repository tooling
+
+- Install root, `client/client-operations-platform/`, and `server/` dependencies independently with npm; each package has its own lockfile.
+- Server TypeScript source lives in `server/src/`; `npm --prefix server run build` emits to `server/dist/`.
+- Keep Prettier configuration at the repository root. Do not add nested formatting configurations. Use `npm run format` to format the targeted application source and `npm run ci:check` for formatting and lint verification.
+- Client ESLint configuration uses CommonJS; server ESLint configuration uses ES modules. Keep `eslint-config-prettier` last in each configuration.
