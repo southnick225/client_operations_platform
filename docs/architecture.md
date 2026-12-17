@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-- `client/client-operations-platform/` is an Angular 22 CLI application using standalone components, TypeScript, external HTML templates, and CSS. Its starter component uses a local signal and a router outlet; business features and HTTP services are not implemented.
+- `client/client-operations-platform/` is an Angular 22 CLI application using standalone components, TypeScript, external HTML templates, and CSS. The root component renders a standalone `Header` from `src/app/shared/header/` and a router outlet. The header uses scoped dark colors, plain CSS breakpoints at 640px and 1024px, a local logo through `NgOptimizedImage`, and Manrope/Inter fonts from Google Fonts with sans-serif fallbacks. Desktop separates brand and navigation into equal-width panels; smaller screens use one bar. About and Sign in retain fragment links for future sections. Business features and HTTP services are not implemented.
 - `server/src/` contains the Express application (`app.ts`) and process entry point (`server.ts`). The entry point listens on `PORT`, defaulting to 3000. The application currently returns a connection response from its root middleware.
 - The backend uses ES modules and TypeScript with NodeNext module resolution. Source imports use `.js` extensions for compiled runtime compatibility. `npm run build` in the server emits into `dist/`; development runs the source through `tsx`.
 - PostgreSQL persistence, migrations, authentication, authorization, external integrations, and business workflows remain planned in the product specification.

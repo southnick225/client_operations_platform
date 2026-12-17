@@ -14,12 +14,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the public header', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain(
-      'Hello, client-operations-platform'
-    );
+    expect(compiled.querySelector('header .brand img')?.getAttribute('alt')).toBe('Flownomics');
+    expect(compiled.querySelector('nav[aria-label="Primary navigation"]')).toBeTruthy();
+    expect(compiled.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('#sign-in');
   });
 });
