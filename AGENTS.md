@@ -6,7 +6,7 @@ This file describes how to work in this repository over the life of the project.
 
 ## Technology and repository
 
-- Frontend: Angular 22, TypeScript, Tailwind CSS.
+- Frontend: Angular 22, TypeScript, plain CSS.
 - Backend: Node.js 24, Express, TypeScript.
 - Database: PostgreSQL with versioned migrations.
 - Follow the existing repository layout, package manager, formatter, linter, test tools, and database access conventions. If the project is still being set up, propose a small coherent structure and explain choices before adding large dependencies.
@@ -34,7 +34,7 @@ This file describes how to work in this repository over the life of the project.
 - Use TypeScript types at API and component boundaries. Validate untrusted input on the server; frontend validation should improve usability but cannot replace it.
 - Keep transport handling, business rules, and persistence concerns distinct. Favor a consistent feature-based organization; add abstraction only when it clarifies real behavior.
 - In Angular, favor standalone components and current Angular patterns. Keep UI state close to its feature, put HTTP calls in services, and handle loading, empty, success, and error states.
-- Use Tailwind consistently with accessible markup, visible focus states, keyboard support, and layouts that work on mobile and desktop.
+- Use plain CSS with accessible markup, visible focus states, keyboard support, and layouts that work on mobile and desktop.
 - Use migrations for schema changes. Apply foreign keys, uniqueness, checks, indexes, and transactions where they protect actual invariants. Store timestamps consistently and handle time zones deliberately.
 - Keep API responses and errors predictable. Never expose password hashes, secrets, or unnecessary personal information.
 - Enforce authentication, role permissions, and record ownership in the API. Do not trust identifiers or roles supplied by the browser. Consider concurrency when two requests can change the same data.
@@ -63,7 +63,7 @@ This file describes how to work in this repository over the life of the project.
 ### Context7 — library documentation
 
 - Consult Context7 before writing code that uses library, framework, SDK, API, CLI, or cloud service APIs, or answering questions about those APIs. Pure conceptual work, reviews, and edits that need no new API knowledge do not require a lookup.
-- Match documentation to installed versions in package manifests and lockfiles. Verify applicable Angular, Tailwind CSS, Node.js, Express, PostgreSQL client, and other dependency APIs rather than assuming examples target this stack's versions.
+- Match documentation to installed versions in package manifests and lockfiles. Verify applicable Angular, Node.js, Express, PostgreSQL client, and other dependency APIs rather than assuming examples target this stack's versions.
 - Prefer official documentation and existing project conventions. Do not add dependencies or architectural patterns solely because documentation demonstrates them.
 
 ### Playwright — browser verification

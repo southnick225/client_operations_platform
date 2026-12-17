@@ -4,7 +4,7 @@ Status: initial implementation specification. This document expands the first-re
 
 ## 1. Goal and technology
 
-A small in-home tech support business manages a client service request from intake through one or more visits and final review in one application. The stack is Angular 22, TypeScript, Tailwind CSS, Node.js 24, Express, and PostgreSQL. Use a single repository with `client/` and `server/` unless the existing project layout dictates otherwise.
+A small in-home tech support business manages a client service request from intake through one or more visits and final review in one application. The stack is Angular 22, TypeScript, plain CSS, Node.js 24, Express, and PostgreSQL. Use a single repository with `client/` and `server/` unless the existing project layout dictates otherwise.
 
 ## 2. Users and permissions
 

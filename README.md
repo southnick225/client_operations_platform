@@ -4,7 +4,7 @@ An application in development for an in-home tech support business to manage ser
 
 ## Current status
 
-The repository contains an Angular 22 starter and a minimal Express server that returns a connection response. Authentication, business workflows, PostgreSQL persistence, and Tailwind setup remain planned in [SPEC.md](SPEC.md).
+The repository contains an Angular 22 starter using plain CSS and a minimal Express server that returns a connection response. Authentication, business workflows, and PostgreSQL persistence remain planned in [SPEC.md](SPEC.md).
 
 ## Documentation
 
