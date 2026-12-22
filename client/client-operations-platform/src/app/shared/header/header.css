@@ -32,6 +32,7 @@
   display: block;
   width: 144px;
   height: auto;
+  filter: brightness(2);
 }
 
 nav {

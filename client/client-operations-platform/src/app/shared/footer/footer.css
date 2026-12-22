@@ -49,6 +49,7 @@
   flex: 0 0 84px;
   width: 84px;
   height: 28px;
+  filter: brightness(2);
 }
 
 p {
