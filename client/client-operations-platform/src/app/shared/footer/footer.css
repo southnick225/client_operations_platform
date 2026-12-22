@@ -135,10 +135,6 @@ a:focus-visible {
     padding: 24px 48px 48px;
   }
 
-  .brand-panel {
-    border-right: 1px solid #24323f;
-  }
-
   .navigation-panel {
     display: flex;
     align-items: center;

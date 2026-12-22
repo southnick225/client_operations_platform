@@ -226,7 +226,6 @@ svg {
     grid-row: 1;
     padding: 24px 48px;
     border-top: 0;
-    border-right: 1px solid #24323f;
   }
   .roles-content {
     width: 100%;
