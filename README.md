@@ -4,7 +4,7 @@ An application in development for an in-home tech support business to manage ser
 
 ## Current status
 
-The repository contains an Angular 22 client with responsive shared sign-in header and footer components using plain CSS and a minimal Express server that returns a connection response. The header and footer follow the mobile, tablet, and desktop sign-in designs; their About and Sign in fragment links await future page sections. Authentication, business workflows, and PostgreSQL persistence remain planned in [SPEC.md](SPEC.md).
+The repository contains an Angular 22 client with a responsive sign-in page and shared header and footer using plain CSS and a minimal Express server that returns a connection response. The `/sign-in` page (also opened from `/`) follows the mobile, tablet, and desktop sign-in designs, including the role overview. About and Sign in links target the page sections. This is a visual preview: the Sign in button is inactive; password visibility can be toggled. Authentication, business workflows, and PostgreSQL persistence remain planned in [SPEC.md](SPEC.md).
 
 ## Documentation
 

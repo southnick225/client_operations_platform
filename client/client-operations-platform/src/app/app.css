@@ -5,6 +5,9 @@
 }
 
 .page-content {
+  display: flex;
+  flex-direction: column;
   flex: 1;
+  background: #0b1117;
   min-width: 0;
 }

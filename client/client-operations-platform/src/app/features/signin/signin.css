@@ -1,0 +1,235 @@
+:host {
+  display: flex;
+  flex: 1;
+  color: #f1f5f8;
+  background: #0b1117;
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 21px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+.signin-page {
+  width: 100%;
+}
+.signin-stage {
+  padding: 32px 24px;
+}
+.signin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 448px;
+  margin-inline: auto;
+  padding: 28px;
+  border: 1px solid #24323f;
+  border-radius: 16px;
+  background: #131c24;
+}
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+h1,
+h2 {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.3px;
+}
+h2 {
+  text-wrap: balance;
+}
+p {
+  color: #9fb0be;
+  text-wrap: pretty;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+label,
+h3 {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #657b8d;
+  border-radius: 8px;
+  background: #0b1117;
+  color: #f1f5f8;
+  font: inherit;
+}
+input::placeholder {
+  color: #9fb0be;
+  opacity: 1;
+}
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #14b8a6;
+  outline-offset: 3px;
+}
+.password-field {
+  position: relative;
+}
+.password-field input {
+  padding-right: 48px;
+}
+button {
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+}
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: #9fb0be;
+  cursor: pointer;
+}
+.password-toggle:hover {
+  background: #18242e;
+  color: #f1f5f8;
+}
+svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.submit-button {
+  min-height: 48px;
+  padding: 10px 20px;
+  background: #14b8a6;
+  color: #042f2e;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: default;
+}
+.roles-stage {
+  padding: 32px 24px;
+  border-top: 1px solid #24323f;
+  background: #101820;
+}
+.roles-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+.roles li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #24323f;
+  border-radius: 16px;
+  background: #131c24;
+}
+.role-icon {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  height: 40px;
+  border-radius: 8px;
+  background: #0f3b3a;
+  color: #5eead4;
+}
+.roles li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.roles p {
+  font-size: 13px;
+  line-height: 19px;
+}
+@media (min-width: 640px) {
+  .signin-page {
+    display: flex;
+    flex-direction: column;
+  }
+  .signin-stage {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: 48px 40px;
+  }
+  .signin-card {
+    padding: 36px;
+  }
+  .roles-stage {
+    padding: 40px;
+  }
+  .roles-content {
+    max-width: 512px;
+    margin-inline: auto;
+    gap: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .signin-page {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 560px;
+  }
+  .signin-stage {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 24px 48px;
+  }
+  .roles-stage {
+    display: flex;
+    align-items: center;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 24px 48px;
+    border-top: 0;
+    border-right: 1px solid #24323f;
+  }
+  .roles-content {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
