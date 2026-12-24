@@ -7,6 +7,20 @@
 - The backend uses ES modules and TypeScript with NodeNext module resolution. Source imports use `.js` extensions for compiled runtime compatibility. `npm run build` in the server emits into `dist/`; development runs the source through `tsx`.
 - PostgreSQL persistence, migrations, authentication, authorization, external integrations, and business workflows remain planned in the product specification.
 
+## Demo data
+
+`client/client-operations-platform/src/app/demo-data/` contains five temporary TypeScript modules for building the authenticated landing-page layouts. The lazy-loaded authenticated landing component uses the demo account ID from route data to render the coordinator, client, or technician preview inside the existing app shell. It joins fixtures by ID and uses the fixed preview clock to format and group visits. Workflow controls are disabled in the previews.
+
+- `accounts.ts` holds public fictional account identities, role types, and default account IDs for Maya Chen (coordinator), Elena Vance (client), and Devon Brooks (technician). Client accounts link to `clients.ts` through `clientId`; staff accounts have no client link. Emails use `example.com`; no credentials are included.
+- `clients.ts` holds service addresses and neighborhoods. `coordinators.ts` and `technicians.ts` hold staff profiles linked to accounts through `accountId`, avoiding duplicate names and initials.
+- `requests.ts` exports requests, separate visits linked by `requestId`, request display labels, and an empty request array for the client empty-state preview. A visit's `technicianAccountId` identifies the assigned technician. Filter requests by client ID and visits by technician account ID when building role previews; this is not an authorization boundary.
+
+The fixtures follow `docs/designs/landing_page_authenticated/` with consistent records across screen sizes. Elena has three requests. Devon has three visits on December 16 and one on December 17; Claire's conflicting design assignment is resolved to Devon at 2:30–3:30 PM on December 16. Other appointments belong to Jordan Patel. The full fixture set has four new requests, three awaiting review, and six scheduled visits on December 16; derive totals from full arrays rather than displayed subsets (the reference's “6 active” is not a fixture total).
+
+Use `demoReferenceTime` (`2026-12-16T16:00:00Z`) and `demoTimeZone` (`America/Chicago`) for predictable previews instead of the real clock. All timestamps are UTC ISO strings. This is a demo-only timezone and categories are illustrative; neither settles the pending production decisions. Request/visit statuses follow `SPEC.md`; “Awaiting review” maps to `WORK_COMPLETE`, and the client's “Completed” maps to `CLOSED`. The design's “In progress” is represented by `SCHEDULED`, without adding a workflow status. Completed visit samples support closed or awaiting-review requests; reports and status-event histories are outside this landing-page fixture slice.
+
+Arrays and record properties are readonly at the TypeScript boundary. The landing component imports them directly until frontend services and backend pagination replace them. Do not use these records to implement authentication or treat client filtering as access control.
+
 ## Tooling
 
 The root, client, and server have independent npm manifests and lockfiles; this repository does not use npm workspaces. Install all three packages before running root verification commands.

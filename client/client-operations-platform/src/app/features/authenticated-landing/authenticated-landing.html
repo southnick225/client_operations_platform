@@ -1,0 +1,195 @@
+<div class="landing" [class.client]="role === 'CLIENT'" [class.technician]="role === 'TECHNICIAN'">
+  @switch (role) {
+    @case ('COORDINATOR') {
+      <div class="intro">
+        <h1>Dashboard</h1>
+        <p>
+          Overview of incoming service requests, today's scheduled visits, and completed work
+          awaiting review.
+        </p>
+      </div>
+      <section class="summary" aria-label="Dashboard summary">
+        @for (metric of summary; track metric.label) {
+          <article class="panel metric">
+            <h2>{{ metric.label }}</h2>
+            <strong>{{ metric.count }}</strong>
+            <p>{{ metric.note }}</p>
+          </article>
+        }
+      </section>
+      <div class="dashboard">
+        <section aria-labelledby="queue-heading">
+          <div class="section-title">
+            <div>
+              <h2 id="queue-heading">Service requests</h2>
+              <p>
+                Open a request to assign a technician or review completed work and close the job.
+              </p>
+            </div>
+            <span class="badge">{{ activeRequests.length }} active</span>
+          </div>
+          <div class="table-panel">
+            <table class="wide-list" aria-labelledby="queue-heading">
+              <thead>
+                <tr>
+                  <th scope="col">Client</th>
+                  <th scope="col">Issue</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Next action</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (request of activeRequests; track request.id) {
+                  <tr>
+                    <td>{{ request.client }}</td>
+                    <th scope="row">{{ request.title }}</th>
+                    <td>
+                      <span class="badge" [attr.data-status]="request.status">{{
+                        request.label
+                      }}</span>
+                    </td>
+                    <td>
+                      <button disabled>{{ request.action }}</button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <ul class="mobile-list">
+            @for (request of activeRequests; track request.id) {
+              <li class="panel card">
+                <div class="section-title">
+                  <strong>{{ request.client }}</strong><span
+                    class="badge"
+                    [attr.data-status]="request.status"
+                    >{{ request.label }}</span
+                  >
+                </div>
+                <p>{{ request.title }}</p>
+                <button disabled>{{ request.action }}</button>
+              </li>
+            }
+          </ul>
+        </section>
+        <section class="panel agenda" aria-labelledby="agenda-heading">
+          <h2 id="agenda-heading">Upcoming visits</h2>
+          <p>Today, Dec 16 · Central time</p>
+          <ul>
+            @for (visit of todayVisits; track visit.id) {
+              <li>
+                <time>{{ visit.time }}</time>
+                <div>
+                  <strong>{{ visit.technician }}</strong>
+                  <p>{{ visit.client?.name }}</p>
+                  <p>{{ visit.client?.serviceAddress }} · {{ visit.client?.neighborhood }}</p>
+                </div>
+              </li>
+            }
+          </ul>
+        </section>
+      </div>
+    }
+    @case ('CLIENT') {
+      <div class="intro section-title">
+        <div>
+          <h1>My requests</h1>
+          <p>Track the status of your home tech support requests and upcoming technician visits.</p>
+        </div>
+        <button class="primary" disabled>+ New request</button>
+      </div>
+      @if (myRequests().length) {
+        <div class="table-panel">
+          <table class="wide-list" aria-label="My requests">
+            <thead>
+              <tr>
+                <th scope="col">Issue</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Status</th>
+                <th scope="col">Scheduled visit</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (request of myRequests(); track request.id) {
+                <tr>
+                  <th scope="row">{{ request.title }}</th>
+                  <td>{{ request.submitted }}</td>
+                  <td>
+                    <span class="badge" [attr.data-status]="request.status">{{
+                      request.label
+                    }}</span>
+                  </td>
+                  <td>{{ request.appointment }}</td>
+                  <td><button disabled>Open ›</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <ul class="mobile-list">
+          @for (request of myRequests(); track request.id) {
+            <li class="panel card">
+              <div class="section-title">
+                <h2>{{ request.title }}</h2>
+                <span class="badge" [attr.data-status]="request.status">{{ request.label }}</span>
+              </div>
+              <p>Submitted: {{ request.submitted }}</p>
+              <p>Visit: {{ request.appointment }}</p>
+              <button disabled>Open details ›</button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <section class="panel empty">
+          <h2>No support requests yet</h2>
+          <p>
+            When you need help with Wi-Fi, devices, or home tech setup, submit a request and we'll
+            schedule a visit.
+          </p>
+          <button class="primary" disabled>+ New request</button>
+        </section>
+      }
+    }
+    @case ('TECHNICIAN') {
+      <div class="intro">
+        <h1>My visits</h1>
+        <p>
+          Your upcoming assigned visits grouped by date. Open any visit to view full job details,
+          record work performed and time spent, and mark it complete.
+        </p>
+        <p>All times Central.</p>
+      </div>
+      @for (group of visitGroups; track group.heading) {
+        <section [attr.aria-label]="group.heading">
+          <div class="section-title">
+            <h2>{{ group.heading }}</h2>
+            <span class="badge"
+              >{{ group.visits.length }} {{ group.visits.length === 1 ? 'visit' : 'visits' }}</span
+            >
+          </div>
+          <ul class="visit-list">
+            @for (visit of group.visits; track visit.id) {
+              <li class="panel visit">
+                <div class="visit-time">
+                  <strong>{{ visit.time }} – {{ visit.end }}</strong
+                  ><span
+                    class="badge"
+                    [attr.data-status]="visit.inProgress ? 'IN_PROGRESS' : 'SCHEDULED'"
+                    >{{ visit.inProgress ? 'In progress' : 'Scheduled' }}</span
+                  >
+                </div>
+                <div>
+                  <h3>{{ visit.client?.name }}</h3>
+                  <p>{{ visit.client?.serviceAddress }} · {{ visit.client?.neighborhood }}</p>
+                  <p class="issue">{{ visit.issue }}</p>
+                </div>
+                <button disabled>Open visit ›</button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    }
+  }
+</div>

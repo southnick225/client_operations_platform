@@ -6,6 +6,8 @@ An application in development for an in-home tech support business to manage ser
 
 The repository contains an Angular 22 client with a responsive sign-in page and shared header and footer using plain CSS and a minimal Express server that returns a connection response. The `/sign-in` page (also opened from `/`) follows the mobile, tablet, and desktop sign-in designs, including the role overview. About and Sign in links target the page sections. This is a visual preview: the Sign in button is inactive; password visibility can be toggled. Authentication, business workflows, and PostgreSQL persistence remain planned in [SPEC.md](SPEC.md).
 
+Temporary, typed landing-page fixtures live in `client/client-operations-platform/src/app/demo-data/`. They cover all three roles using fictional identities and a fixed December 16, 2026 preview date. Preview the layouts at `/demo/coordinator`, `/demo/client`, and `/demo/technician`. Use `/demo/client?empty=1` for the empty client view. See the [architecture notes](docs/architecture.md#demo-data) for relationships and usage.
+
 ## Documentation
 
 - [Product specification](SPEC.md): approved behavior and release scope.
