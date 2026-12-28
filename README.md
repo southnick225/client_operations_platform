@@ -32,7 +32,7 @@ npm --prefix client/client-operations-platform start
 npm --prefix server run dev
 ```
 
-The server defaults to port 3000; set `PORT` in its environment to override it. No database or secrets are required for the current starter. Database migrations, seeding, and deployment are not implemented.
+Run a local PostgreSQL instance and set `DATABASE_URL` in `server/.env` to your PostgreSQL connection string. Both server commands load this file when present, and environment variables set outside the file take precedence. The server checks PostgreSQL before accepting requests and exits if the check fails. It defaults to port 3000. Set `PORT` to override it. Database migrations, seeding, and deployment are not implemented.
 
 ## Verification
 
