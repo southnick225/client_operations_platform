@@ -6,7 +6,14 @@
 - `server/src/` contains the Express application (`app.ts`) and process entry point (`server.ts`). The entry point listens on `PORT`, defaulting to 3000. The application currently returns a connection response from its root middleware.
 - The backend uses ES modules and TypeScript with NodeNext module resolution. Source imports use `.js` extensions for compiled runtime compatibility. `npm run build` in the server emits into `dist/`; development runs the source through `tsx`.
 - `server/src/db/pool.ts` exports one shared PostgreSQL connection pool configured by `DATABASE_URL`, with a five-second connection timeout. The server entry point runs `SELECT 1` before opening the HTTP listener. A failed check exits the process with a credential-free diagnostic. Idle connection errors are logged without driver details.
-- PostgreSQL persistence, migrations, authentication, authorization, external integrations, and business workflows remain planned in the product specification.
+- Authentication, authorization, external integrations, and workflow endpoints remain planned in the product specification.
+
+## PostgreSQL schema and commands
+
+- `server/src/db/migrations/` defines the workflow tables with versioned SQL. The migration command uses the existing `pg` driver and `DATABASE_URL`, holds a database advisory lock, and commits each migration with its ledger entry.
+- A client user links to a client record, and visits reference only technician users through a role-qualified foreign key. Requests own their visits and status events. Each event records an actor and a valid transition pair. API transactions will enforce action permissions, ownership, active users, and transitions against the current request state.
+- A partial GiST exclusion constraint prevents overlapping scheduled visits for one technician. The database requires exactly one report for a completed visit. A report references the completed visit status, and a deferred foreign key requires the report at commit, allowing a transaction to update the visit before inserting its report.
+- Development seed and reset live in `server/src/db/scripts/` and use a dedicated loopback database. They share the migration lock and operate in a transaction. Stable UUIDs link the source fixtures to their seeded rows. Reset targets those UUIDs. Demo passwords are scrypt hashes with fresh per-user salts.
 
 ## Demo data
 
@@ -18,15 +25,15 @@
 
 The fixtures follow `docs/designs/landing_page_authenticated/` with consistent records across screen sizes. Elena has three requests. Devon has three visits on December 16 and one on December 17; Claire's conflicting design assignment is resolved to Devon at 2:30–3:30 PM on December 16. Other appointments belong to Jordan Patel. The full fixture set has four new requests, three awaiting review, and six scheduled visits on December 16; derive totals from full arrays rather than displayed subsets (the reference's “6 active” is not a fixture total).
 
-Use `demoReferenceTime` (`2026-12-16T16:00:00Z`) and `demoTimeZone` (`America/Chicago`) for predictable previews instead of the real clock. All timestamps are UTC ISO strings. This is a demo-only timezone and categories are illustrative; neither settles the pending production decisions. Request/visit statuses follow `SPEC.md`; “Awaiting review” maps to `WORK_COMPLETE`, and the client's “Completed” maps to `CLOSED`. The design's “In progress” is represented by `SCHEDULED`, without adding a workflow status. Completed visit samples support closed or awaiting-review requests; reports and status-event histories are outside this landing-page fixture slice.
+Use `demoReferenceTime` (`2026-12-16T16:00:00Z`) and `demoTimeZone` (`America/Chicago`) for predictable previews instead of the real clock. All timestamps are UTC ISO strings. This is a demo-only timezone and categories are illustrative; neither settles the pending production decisions. Request/visit statuses follow `SPEC.md`; “Awaiting review” maps to `WORK_COMPLETE`, and the client's “Completed” maps to `CLOSED`. The design's “In progress” is represented by `SCHEDULED`, without adding a workflow status. Completed visit samples support closed or awaiting-review requests; the database seed adds fictional reports and status history for those cases. Some seed events share a timestamp because the fixtures give request submission and scheduling the same time.
 
-Arrays and record properties are readonly at the TypeScript boundary. The landing component imports them directly until frontend services and backend pagination replace them. Do not use these records to implement authentication or treat client filtering as access control.
+Arrays and record properties are readonly at the TypeScript boundary. The landing component imports them directly until frontend services and backend pagination replace them. The development seed treats fixture identities as input. Authentication will use persisted account records, and API authorization will use database relationships.
 
 ## Tooling
 
 The root, client, and server have independent npm manifests and lockfiles; this repository does not use npm workspaces. Install all three packages before running root verification commands.
 
-The root Prettier configuration is the single formatting source of truth, including Angular HTML parsing. Root formatting scripts target client TypeScript/HTML and server TypeScript. Generated output, dependencies, Angular caches, and coverage are ignored by Prettier.
+The root Prettier configuration is the single formatting source of truth, including Angular HTML parsing. Root formatting scripts target client TypeScript/HTML and server source and scripts. Generated output, dependencies, Angular caches, and coverage are ignored by Prettier.
 
 The client ESLint flat config uses CommonJS and Angular's lint builder, with recommended TypeScript, Angular, and template accessibility checks. The server flat config uses ES modules, recommended JavaScript/TypeScript checks, and Node globals. Unused backend arguments and variables may use an underscore prefix. Both configurations apply `eslint-config-prettier` last to disable conflicting style rules.
 

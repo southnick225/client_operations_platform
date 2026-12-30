@@ -157,5 +157,6 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 
 - Install root, `client/client-operations-platform/`, and `server/` dependencies independently with npm; each package has its own lockfile.
 - Server TypeScript source lives in `server/src/`; `npm --prefix server run build` emits to `server/dist/`.
+- Keep versioned SQL in `server/src/db/migrations/` and development-only seeding in `server/src/db/scripts/`. Run migrations explicitly and use the separate local demo database for seed and reset verification.
 - Keep Prettier configuration at the repository root. Do not add nested formatting configurations. Use `npm run format` to format the targeted application source and `npm run ci:check` for formatting and lint verification.
 - Client ESLint configuration uses CommonJS; server ESLint configuration uses ES modules. Keep `eslint-config-prettier` last in each configuration.

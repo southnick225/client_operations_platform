@@ -47,13 +47,15 @@ Visit states: `SCHEDULED`, `COMPLETED`, `CANCELLED`. A coordinator may reschedul
 | Table | Essential fields |
 | --- | --- |
 | `users` | id, unique normalized email, password_hash, role, name, active, nullable client_id, created_at |
-| `clients` | id, name, phone, service_address, contact_preferences, created_at |
+| `clients` | id, name, service_address, optional neighborhood, phone, and contact_preferences, created_at |
 | `service_requests` | id, client_id, title, description, category, status, nullable cancellation_reason, created_at, updated_at |
 | `visits` | id, request_id, technician_user_id, starts_at, ends_at, status, created_at, updated_at |
 | `work_reports` | id, unique visit_id, work_performed, minutes_spent, completed_at |
 | `status_events` | id, request_id, actor_user_id, nullable previous_status, new_status, optional note, created_at |
 
 Use foreign keys, nonempty required fields, valid role/status values, positive report minutes, and `ends_at > starts_at`. Client users link to one client; technician and coordinator users have no client link. Each visit belongs to one request and one technician. A report belongs to exactly one completed visit. A request can have many visits and status events. Keep a coordinator's close action auditable through the `CLOSED` event.
+
+Development fixtures preserve their original appointment times and request statuses. Seeded reports and status events supply fictional workflow history. Missing demo phone numbers and contact preferences stay null.
 
 Persist timestamps in UTC (`timestamptz`). Render visits using a configured business time zone; show the zone alongside appointment times. Interpret user-selected local times in that zone before sending or storing UTC timestamps. Reject ambiguous or nonexistent local times rather than silently shifting them.
 
